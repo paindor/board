@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{board/common :: head(${board.title})}"></head>
+<body>
+<header th:replace="~{board/common :: header(${page}, true)}"></header>
+<main class="wrap inner">
+    <a th:replace="~{board/common :: back(@{/board(page=${page})}, '목록으로')}"></a>
+    <article>
+        <h1 th:text="${board.title}"></h1>
+        <div class="meta">
+            <span th:replace="~{board/common :: writer(${board.author})}"></span>
+            <time th:text="${#dates.format(board.createdAt, 'yyyy.MM.dd HH:mm')}"></time>
+            <span th:if="${board.updatedAt != null and board.updatedAt.after(board.createdAt)}"
+                  th:title="${#dates.format(board.updatedAt, 'yyyy.MM.dd HH:mm')}">수정됨</span>
+        </div>
+        <div class="content" th:text="${board.content}"></div>
+    </article>
+    <div class="article-actions">
+        <a class="button" th:href="@{/board(page=${page})}">
+            <svg th:replace="~{board/common :: icon('list')}"></svg>목록
+        </a>
+        <div class="actions">
+            <button type="button" class="button remove" id="open-delete" aria-haspopup="dialog" hidden>
+                <svg th:replace="~{board/common :: icon('trash')}"></svg>삭제
+            </button>
+            <a class="button primary" th:href="@{/board/{id}/update(id=${board.id},page=${page})}">
+                <svg th:replace="~{board/common :: icon('write')}"></svg>수정
+            </a>
+        </div>
+    </div>
+    <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-info">
+        <h2 id="delete-title">게시글을 삭제할까요?</h2>
+        <p id="delete-info">삭제한 글은 다시 복구할 수 없습니다.</p>
+        <form method="post" th:action="@{/board/{id}/delete(id=${board.id})}" class="actions">
+            <input type="hidden" name="page" th:value="${page}">
+            <button class="button" type="button" id="cancel-delete" autofocus>취소</button>
+            <button class="button danger" type="submit">삭제하기</button>
+        </form>
+    </dialog>
+</main>
+</body>
+</html>

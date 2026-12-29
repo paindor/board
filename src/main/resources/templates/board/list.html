@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{board/common :: head('자유게시판')}"></head>
+<body>
+<header th:replace="~{board/common :: header(${paging.currPage}, true)}"></header>
+<main class="wrap board">
+    <section class="banner">
+        <h1>자유게시판</h1>
+        <p>궁금한 점이나 나누고 싶은 이야기를 남겨보세요.</p>
+    </section>
+
+    <section aria-labelledby="posts-title">
+        <div class="toolbar">
+            <h2 id="posts-title">전체 게시글 <span th:text="${paging.totalCnt}"></span></h2>
+            <div class="view-switch" role="group" aria-label="게시글 보기 방식" th:unless="${boards.empty}" hidden>
+                <button type="button" data-view="list" aria-label="목록 보기" title="목록 보기">
+                    <svg th:replace="~{board/common :: icon('list')}"></svg>
+                </button>
+                <button type="button" data-view="grid" aria-label="카드 보기" title="카드 보기">
+                    <svg th:replace="~{board/common :: icon('grid')}"></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="empty" th:if="${boards.empty}">
+            <img th:src="@{/plane.svg}" width="48" height="48" alt="">
+            <h2>아직 게시글이 없어요</h2>
+            <a class="button primary" th:href="@{/board/create}">첫 글 쓰기</a>
+        </div>
+
+        <div th:unless="${boards.empty}" class="posts">
+            <div class="columns" aria-hidden="true">
+                <span>번호</span><span>제목</span><span>작성자</span><span>작성일</span>
+            </div>
+            <ul class="post-list">
+                <li th:each="post : ${boards}">
+                    <a class="post" th:href="@{/board/{id}(id=${post.id},page=${paging.currPage})}">
+                        <span class="number" th:text="${post.id}"></span>
+                        <span class="post-title" th:text="${post.title}"></span>
+                        <span th:replace="~{board/common :: writer(${post.author})}"></span>
+                        <time th:datetime="${#dates.format(post.createdAt, 'yyyy-MM-dd')}"
+                              th:text="${#dates.format(post.createdAt, 'yyyy.MM.dd')}"></time>
+                        <svg th:replace="~{board/common :: icon('next')}"></svg>
+                    </a>
+                </li>
+            </ul>
+
+            <nav class="pagination" th:if="${paging.totalPage > 1}" aria-label="게시글 페이지">
+                <a aria-label="이전 페이지" th:aria-disabled="${paging.currPage == 1}"
+                   th:href="${paging.currPage > 1} ? @{/board(page=${paging.currPage - 1})} : _">
+                    <svg th:replace="~{board/common :: icon('prev')}"></svg>
+                </a>
+                <a th:each="n : ${#numbers.sequence(paging.start, paging.end)}"
+                   th:href="@{/board(page=${n})}" th:text="${n}" th:aria-label="|${n}페이지|"
+                   th:aria-current="${n == paging.currPage} ? 'page' : null"></a>
+                <a aria-label="다음 페이지" th:aria-disabled="${paging.currPage == paging.totalPage}"
+                   th:href="${paging.currPage < paging.totalPage} ? @{/board(page=${paging.currPage + 1})} : _">
+                    <svg th:replace="~{board/common :: icon('next')}"></svg>
+                </a>
+            </nav>
+        </div>
+    </section>
+</main>
+</body>
+</html>

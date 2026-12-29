@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.temp.board.mapper.BoardMapper">
+
+     <select id="countAll" resultType="int">
+        SELECT COUNT(*)
+        FROM board_post
+
+     </select>
+
+     <select id="listPage" resultType="com.temp.board.Board">
+        SELECT id, title, writer AS author, created_at
+        FROM board_post 
+        ORDER BY id desc
+        LIMIT #{size} OFFSET #{offset}
+     </select>
+
+     <select id="findById" resultType="com.temp.board.Board">
+        SELECT id, title, content, writer AS author, created_at, updated_at
+        FROM board_post 
+        WHERE id = #{id}
+     </select>
+
+     <insert id="insertBoard" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO board_post (title, content, writer)
+        VALUES (#{title}, #{content}, #{author})
+     </insert>
+
+     <update id="updateBoard">
+        UPDATE board_post
+        SET title = #{title}, content = #{content}, writer = #{author},
+            updated_at = CURRENT_TIMESTAMP(6)
+        WHERE id = #{id}
+     </update>
+
+     <delete id="deleteBoard" >
+        DELETE FROM board_post 
+        WHERE id = #{id}
+        
+     </delete>
+
+</mapper>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210" fill="none">
+  <defs>
+    <linearGradient id="cloud" x2="0" y2="1">
+      <stop stop-color="#FFF"/>
+      <stop offset="1" stop-color="#F3F9FF" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="trail">
+      <stop stop-color="#6AA3FF" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#6AA3FF"/>
+      <stop offset="1" stop-color="#3883FF"/>
+    </linearGradient>
+    <linearGradient id="top" x1=".4" y1=".12" x2=".63" y2=".85">
+      <stop stop-color="#FFF"/>
+      <stop offset=".65" stop-color="#F0F7FF"/>
+      <stop offset="1" stop-color="#C4DFFF"/>
+    </linearGradient>
+    <linearGradient id="wing" x1=".68" y1=".26" x2=".39" y2=".96">
+      <stop stop-color="#FFF"/>
+      <stop offset=".75" stop-color="#FAFDFF"/>
+      <stop offset="1" stop-color="#DAEAFF"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".9" y1="0" x2=".14" y2=".88">
+      <stop stop-color="#B5D9FF"/>
+      <stop offset="1" stop-color="#5C9AFF"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-50%" width="200%" height="220%">
+      <feDropShadow dx="4" dy="14" stdDeviation="11" flood-color="#3070DE" flood-opacity=".23"/>
+    </filter>
+    <path id="spark" d="M0-10Q1-1 9 0 1 1 0 10-1 1-9 0-1-1 0-10Z"/>
+  </defs>
+  <!-- Clouds at different distances -->
+  <path fill="url(#cloud)" opacity=".8" d="M134 68c2-11 11-18 22-17 8-33 59-33 67 3 13-2 24 4 27 14Z"/>
+  <path fill="url(#cloud)" opacity=".72" d="M311 211a40 40 0 0 1 52-31c26-52 95-44 110 6a45 45 0 0 1 52 25Z"/>
+  <path fill="url(#cloud)" opacity=".68" d="M595 91c2-13 18-23 32-20 7-32 47-42 70-16l16 6v30Z"/>
+  <path fill="url(#cloud)" d="M499 215a55 55 0 0 1 58-41c10-26 39-41 67-31 14-36 56-54 93-34v106Z"/>
+  <path d="M6 146c89 62 166-67 235-47 64 19 15 92-25 55-41-38 36-74 100-28 17 12 31 15 50 9"
+        stroke="url(#trail)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 10"/>
+  <g filter="url(#shadow)">
+    <path fill="url(#top)" d="M553 28 334 72q-8 2-1 6l66 32 157-81q-.6-2-3-1Z"/>
+    <path fill="url(#fold)" d="M399 110 556 29 388 161q-3 1-2-3Z"/>
+    <path fill="#407DE2" d="m388 161 35-41 31 13Z"/>
+    <path fill="url(#wing)" d="M556 29q1 1 0 4l-63 133q-1.7 4-5 1l-65-47Z"/>
+    <path stroke="#FFF" stroke-width="1.6" d="M334 73 553 29m-64 137-65-46 130-89"/>
+  </g>
+  <g fill="#FFF">
+    <use href="#spark" transform="translate(288 45) scale(1.15)"/>
+    <use href="#spark" transform="translate(592 111) scale(1.32)"/>
+    <circle cx="551" cy="151" r="3.3"/>
+    <circle cx="101" cy="109" r="4"/>
+  </g>
+  <g fill="#76B0FF">
+    <use href="#spark" transform="translate(610 44) scale(.81)"/>
+    <use href="#spark" transform="translate(335 176) scale(.92)"/>
+    <circle cx="269" cy="67" r="2.8"/>
+  </g>
+  <circle cx="563" cy="117" r="4.2" fill="#FFBC47"/>
+  <use href="#spark" transform="translate(144 100) scale(.79)" fill="#FFC451"/>
+</svg>

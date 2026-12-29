@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+<form th:fragment="editor(action, cancel, submit)" method="post" class="editor"
+      th:action="${action}" th:object="${board}">
+    <input type="hidden" name="page" th:value="${page}">
+
+    <div class="field">
+        <label for="title">제목</label>
+        <div class="counted">
+            <input type="text" th:field="*{title}" required maxlength="120" placeholder="제목을 입력해 주세요"
+                   th:aria-invalid="${#fields.hasErrors('title')}" aria-describedby="title-error">
+            <span class="count" aria-hidden="true"></span>
+        </div>
+        <p id="title-error" class="error" th:errors="*{title}"></p>
+    </div>
+
+    <div class="field">
+        <label for="author">작성자</label>
+        <input type="text" th:field="*{author}" required maxlength="30" placeholder="이름 또는 닉네임"
+               th:aria-invalid="${#fields.hasErrors('author')}" aria-describedby="author-error">
+        <p id="author-error" class="error" th:errors="*{author}"></p>
+    </div>
+
+    <div class="field body-field">
+        <label for="content">내용</label>
+        <textarea th:field="*{content}" rows="11" placeholder="나누고 싶은 이야기를 적어보세요." required
+                  th:aria-invalid="${#fields.hasErrors('content')}" aria-describedby="content-error"></textarea>
+        <p id="content-error" class="error" th:errors="*{content}"></p>
+    </div>
+
+    <div class="actions">
+        <a class="button" th:href="${cancel}">취소</a>
+        <button type="submit" class="button primary">
+            <svg th:replace="~{board/common :: icon('check')}"></svg>
+            <span th:text="${submit}"></span>
+        </button>
+    </div>
+</form>
+</body>
+</html>

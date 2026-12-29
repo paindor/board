@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{board/common :: head('글쓰기')}"></head>
+<body>
+<header th:replace="~{board/common :: header(${page}, false)}"></header>
+<main class="wrap inner" th:with="listUrl=@{/board(page=${page})}">
+    <a th:replace="~{board/common :: back(${listUrl}, '목록으로')}"></a>
+    <h1>글쓰기</h1>
+    <form th:replace="~{board/editor :: editor(@{/board/create}, ${listUrl}, '등록하기')}"></form>
+</main>
+</body>
+</html>

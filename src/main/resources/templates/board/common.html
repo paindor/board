@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${title} · Board|">Board</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/plane.svg}">
+    <link rel="stylesheet" th:href="@{/board.css}">
+    <script th:src="@{/board.js}"></script>
+</head>
+<body>
+<svg th:fragment="icon(name)" class="icon" aria-hidden="true" focusable="false">
+    <use th:href="@{/icons.svg} + '#' + ${name}"></use>
+</svg>
+
+<header th:fragment="header(page, showWrite)" class="site-header">
+    <div class="wrap nav">
+        <a class="brand" th:href="@{/board}" aria-label="Board 홈">
+            <img th:src="@{/plane.svg}" width="36" height="36" alt="">
+            Board
+        </a>
+        <div class="actions">
+            <button type="button" class="theme-button" aria-label="다크 모드" title="다크 모드" hidden>
+                <svg th:replace="~{board/common :: icon('moon')}"></svg>
+                <svg th:replace="~{board/common :: icon('sun')}"></svg>
+            </button>
+            <a th:if="${showWrite}" class="button primary" th:href="@{/board/create(page=${page})}">
+                <svg th:replace="~{board/common :: icon('write')}"></svg>글쓰기
+            </a>
+        </div>
+    </div>
+</header>
+
+<span th:fragment="writer(name)" class="writer">
+    <span class="avatar" aria-hidden="true" hidden></span>
+    <span class="name" th:text="${name}"></span>
+</span>
+
+<a th:fragment="back(link, label)" class="back" th:href="${link}">
+    <svg th:replace="~{board/common :: icon('back')}"></svg>
+    <span th:text="${label}"></span>
+</a>
+</body>
+</html>
